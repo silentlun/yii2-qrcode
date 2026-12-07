@@ -19,8 +19,8 @@ class Image
         $pixelPerPoint = 4,
         $outerFrame = 4,
         $saveAndPrint = false,
-        RgbColor $fgColor = null,
-        RgbColor $bgColor = null
+        ?RgbColor $fgColor = null,
+        ?RgbColor $bgColor = null
     ) {
 
         $image = static::image($frame, $pixelPerPoint, $outerFrame, $fgColor, $bgColor);
@@ -35,8 +35,9 @@ class Image
                 ImagePng($image);
             }
         }
-
-        ImageDestroy($image);
+        if (PHP_VERSION_ID < 80000) {
+            imagedestroy($image);
+        }
     }
 
     /**
@@ -55,8 +56,8 @@ class Image
         $pixelPerPoint = 8,
         $outerFrame = 4,
         $saveAndPrint = false,
-        RgbColor $fgColor = null,
-        RgbColor $bgColor = null,
+        ?RgbColor $fgColor = null,
+        ?RgbColor $bgColor = null,
         $q = 85
     ) {
 
@@ -73,9 +74,9 @@ class Image
                 ImageJpeg($image, null, $q);
             }
         }
-
-
-        ImageDestroy($image);
+        if (PHP_VERSION_ID < 80000) {
+            imagedestroy($image);
+        }
     }
 
     /**
@@ -91,8 +92,8 @@ class Image
         $frame,
         $pixelPerPoint = 4,
         $outerFrame = 4,
-        RgbColor $fgColor = null,
-        RgbColor $bgColor = null
+        ?RgbColor $fgColor = null,
+        ?RgbColor $bgColor = null
     ) {
         $h = count($frame);
         $w = strlen($frame[0]);
@@ -132,7 +133,9 @@ class Image
             $imgW,
             $imgH
         );
-        ImageDestroy($base_image);
+        if (PHP_VERSION_ID < 80000) {
+            imagedestroy($base_image);
+        }
 
         return $target_image;
     }

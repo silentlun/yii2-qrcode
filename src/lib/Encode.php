@@ -120,8 +120,8 @@ class Encode extends BaseObject
         $text,
         $outfile = false,
         $saveAndPrint = false,
-        RgbColor $fgColor = null,
-        RgbColor $bgColor = null
+        ?RgbColor $fgColor = null,
+        ?RgbColor $bgColor = null
     ) {
         $this->image($text, $outfile, $saveAndPrint, Enum::QR_IMAGE_PNG, $fgColor, $bgColor);
     }
@@ -137,8 +137,8 @@ class Encode extends BaseObject
         $text,
         $outfile = false,
         $saveAndPrint = false,
-        RgbColor $fgColor = null,
-        RgbColor $bgColor = null
+        ?RgbColor $fgColor = null,
+        ?RgbColor $bgColor = null
     ) {
         $this->image($text, $outfile, $saveAndPrint, Enum::QR_IMAGE_JPG, $fgColor, $bgColor);
     }
@@ -156,25 +156,19 @@ class Encode extends BaseObject
         $outfile = false,
         $saveAndPrint = false,
         $imageType = Enum::QR_IMAGE_PNG,
-        RgbColor $fgColor = null,
-        RgbColor $bgColor = null
+        ?RgbColor $fgColor = null,
+        ?RgbColor $bgColor = null
     ) {
         try {
 
-            ob_start();
             $tab = $this->encode($text);
-            $err = ob_get_contents();
-            ob_end_clean();
-
-            if ($err != '') {
-                Yii::error($err);
-            }
 
             $maxSize = (int)(Enum::QR_PNG_MAXIMUM_SIZE / (count($tab) + 2 * $this->margin));
 
-            $method = ($imageType !== Enum::QR_IMAGE_JPG || $imageType !== Enum::QR_IMAGE_PNG)
-                ? 'png'
-                : ($imageType === Enum::QR_IMAGE_JPG ? 'jpg' : 'png');
+            $method = 'png';
+            if ($imageType === Enum::QR_IMAGE_JPG) {
+                $method = 'jpg';
+            }
 
 
             Image::$method(
@@ -190,6 +184,7 @@ class Encode extends BaseObject
 
         } catch (\Exception $e) {
             Yii::error($e->getMessage());
+            throw $e;
         }
     }
 }

@@ -31,7 +31,7 @@ class InputItem
      *
      * @throws \yii\base\InvalidConfigException
      */
-    public function __construct($mode, $size, $data, $bStream = null)
+    public function __construct($mode, $size, $data, ?string $bStream = null)
     {
         $setData = array_slice($data, 0, $size);
 
